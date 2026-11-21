@@ -1,7 +1,19 @@
 // Herick Victor Rodrigues | SC3038904
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 #include"binary_tree.h"
+
+void run_command(t_binary_tree *tree, char *comando) {
+    char argumento[1000];
+    if (scanf("%999[^\n]", argumento) != 1) {
+        argumento[0] = '\0';
+    }
+
+    if (strcmp(comando, "create") == 0) {
+        build_tree(tree, argumento);
+    }
+}
 
 int main(int argc, char const *argv[]) {
     (void) argc;
@@ -10,6 +22,11 @@ int main(int argc, char const *argv[]) {
     t_binary_tree *tree = create_tree();
     if (tree == NULL) {
         return 1;
+    }
+
+    char comando[16];
+    while (scanf("%15s", comando) == 1 && strcmp(comando, "exit") != 0) {
+        run_command(tree, comando);
     }
 
     destroy_tree(tree);

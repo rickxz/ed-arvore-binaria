@@ -39,3 +39,52 @@ void destroy_tree(t_binary_tree *tree) {
     destroy_nodes(tree->root);
     free(tree);
 }
+
+void skip_spaces(char *expressao, int *posicao) {
+    while (expressao[*posicao] == ' ') {
+        (*posicao)++;
+    }
+}
+
+t_node* parse_node(char *expressao, int *posicao) {
+    skip_spaces(expressao, posicao);
+    if (expressao[*posicao] != '(') {
+        return NULL;
+    }
+    (*posicao)++;
+    skip_spaces(expressao, posicao);
+    if (expressao[*posicao] == '\0') {
+        return NULL;
+    }
+    if (expressao[*posicao] == ')') {
+        (*posicao)++;
+        return NULL;
+    }
+    t_node *node = create_node(expressao[*posicao]);
+    if (node == NULL) {
+        return NULL;
+    }
+    printf("debug: no %c\n", node->item);
+    (*posicao)++;
+    skip_spaces(expressao, posicao);
+    if (expressao[*posicao] == ',') {
+        (*posicao)++;
+    }
+    node->left = parse_node(expressao, posicao);
+    skip_spaces(expressao, posicao);
+    if (expressao[*posicao] == ',') {
+        (*posicao)++;
+    }
+    node->right = parse_node(expressao, posicao);
+    skip_spaces(expressao, posicao);
+    if (expressao[*posicao] == ')') {
+        (*posicao)++;
+    }
+    return node;
+}
+
+void build_tree(t_binary_tree *tree, char *expressao) {
+    int posicao = 0;
+    destroy_nodes(tree->root);
+    tree->root = parse_node(expressao, &posicao);
+}

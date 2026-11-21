@@ -17,4 +17,8 @@ t_node* create_node(char);
 void destroy_nodes(t_node*);
 void destroy_tree(t_binary_tree*);
 
+void skip_spaces(char*, int*);
+t_node* parse_node(char*, int*);
+void build_tree(t_binary_tree*, char*);
+
 #endif
