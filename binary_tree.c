@@ -46,39 +46,50 @@ void skip_spaces(char *expressao, int *posicao) {
     }
 }
 
-t_node* parse_node(char *expressao, int *posicao) {
+int consume(char *expressao, int *posicao, char esperado) {
     skip_spaces(expressao, posicao);
-    if (expressao[*posicao] != '(') {
-        return NULL;
+    if (expressao[*posicao] != esperado) {
+        return 0;
     }
     (*posicao)++;
+    return 1;
+}
+
+int parse_item(char *expressao, int *posicao, char *item) {
     skip_spaces(expressao, posicao);
-    if (expressao[*posicao] == '\0') {
+    char c = expressao[*posicao];
+    if (c == '\0' || c == '(' || c == ')' || c == ',') {
+        return 0;
+    }
+    *item = c;
+    (*posicao)++;
+    return 1;
+}
+
+void parse_children(char *expressao, int *posicao, t_node *node) {
+    consume(expressao, posicao, ',');
+    node->left = parse_node(expressao, posicao);
+    consume(expressao, posicao, ',');
+    node->right = parse_node(expressao, posicao);
+}
+
+t_node* parse_node(char *expressao, int *posicao) {
+    if (!consume(expressao, posicao, '(')) {
         return NULL;
     }
-    if (expressao[*posicao] == ')') {
-        (*posicao)++;
+    if (consume(expressao, posicao, ')')) {
         return NULL;
     }
-    t_node *node = create_node(expressao[*posicao]);
+    char item;
+    if (!parse_item(expressao, posicao, &item)) {
+        return NULL;
+    }
+    t_node *node = create_node(item);
     if (node == NULL) {
         return NULL;
     }
-    (*posicao)++;
-    skip_spaces(expressao, posicao);
-    if (expressao[*posicao] == ',') {
-        (*posicao)++;
-    }
-    node->left = parse_node(expressao, posicao);
-    skip_spaces(expressao, posicao);
-    if (expressao[*posicao] == ',') {
-        (*posicao)++;
-    }
-    node->right = parse_node(expressao, posicao);
-    skip_spaces(expressao, posicao);
-    if (expressao[*posicao] == ')') {
-        (*posicao)++;
-    }
+    parse_children(expressao, posicao, node);
+    consume(expressao, posicao, ')');
     return node;
 }
 
