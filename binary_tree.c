@@ -88,3 +88,57 @@ void build_tree(t_binary_tree *tree, char *expressao) {
     destroy_nodes(tree->root);
     tree->root = parse_node(expressao, &posicao);
 }
+
+// O contador existe só pra não sobrar espaço no começo da linha, já que a saída tem que bater com a do enunciado.
+void visit(t_node *node, int *contador) {
+    if (*contador > 0) {
+        printf(" ");
+    }
+    printf("%c", node->item);
+    (*contador)++;
+}
+
+void pre_order(t_node *node, int *contador) {
+    if (node == NULL) {
+        return;
+    }
+    visit(node, contador);
+    pre_order(node->left, contador);
+    pre_order(node->right, contador);
+}
+
+void in_order(t_node *node, int *contador) {
+    if (node == NULL) {
+        return;
+    }
+    in_order(node->left, contador);
+    visit(node, contador);
+    in_order(node->right, contador);
+}
+
+void post_order(t_node *node, int *contador) {
+    if (node == NULL) {
+        return;
+    }
+    post_order(node->left, contador);
+    post_order(node->right, contador);
+    visit(node, contador);
+}
+
+void print_pre_order(t_binary_tree *tree) {
+    int contador = 0;
+    pre_order(tree->root, &contador);
+    printf("\n");
+}
+
+void print_in_order(t_binary_tree *tree) {
+    int contador = 0;
+    in_order(tree->root, &contador);
+    printf("\n");
+}
+
+void print_post_order(t_binary_tree *tree) {
+    int contador = 0;
+    post_order(tree->root, &contador);
+    printf("\n");
+}

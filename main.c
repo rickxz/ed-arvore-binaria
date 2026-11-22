@@ -12,6 +12,12 @@ void run_command(t_binary_tree *tree, char *comando) {
 
     if (strcmp(comando, "create") == 0) {
         build_tree(tree, argumento);
+    } else if (strcmp(comando, "pre") == 0) {
+        print_pre_order(tree);
+    } else if (strcmp(comando, "in") == 0) {
+        print_in_order(tree);
+    } else if (strcmp(comando, "post") == 0) {
+        print_post_order(tree);
     }
 }
 

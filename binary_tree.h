@@ -21,4 +21,12 @@ void skip_spaces(char*, int*);
 t_node* parse_node(char*, int*);
 void build_tree(t_binary_tree*, char*);
 
+void visit(t_node*, int*);
+void pre_order(t_node*, int*);
+void in_order(t_node*, int*);
+void post_order(t_node*, int*);
+void print_pre_order(t_binary_tree*);
+void print_in_order(t_binary_tree*);
+void print_post_order(t_binary_tree*);
+
 #endif
