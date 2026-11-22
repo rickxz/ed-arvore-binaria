@@ -4,6 +4,22 @@
 #include<string.h>
 #include"binary_tree.h"
 
+void run_height(t_binary_tree *tree, char *argumento) {
+    int posicao = 0;
+    skip_spaces(argumento, &posicao);
+    char item = argumento[posicao];
+    if (item == '\0') {
+        printf("invalid\n");
+        return;
+    }
+    int altura;
+    if (!node_height(tree, item, &altura)) {
+        printf("not found\n");
+        return;
+    }
+    printf("%d\n", altura);
+}
+
 void run_command(t_binary_tree *tree, char *comando) {
     char argumento[1000];
     if (scanf("%999[^\n]", argumento) != 1) {
@@ -18,6 +34,10 @@ void run_command(t_binary_tree *tree, char *comando) {
         print_in_order(tree);
     } else if (strcmp(comando, "post") == 0) {
         print_post_order(tree);
+    } else if (strcmp(comando, "height") == 0) {
+        run_height(tree, argumento);
+    } else if (strcmp(comando, "print") == 0) {
+        print_tree(tree);
     }
 }
 

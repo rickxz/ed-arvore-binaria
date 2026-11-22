@@ -99,6 +99,22 @@ void build_tree(t_binary_tree *tree, char *expressao) {
     tree->root = parse_node(expressao, &posicao);
 }
 
+void print_tree_rec(t_node *node, int nivel) {
+    if (node == NULL) {
+        return;
+    }
+    print_tree_rec(node->right, nivel + 1);
+    for (int i = 0; i < nivel; i++) {
+        printf("   ");
+    }
+    printf("%c\n", node->item);
+    print_tree_rec(node->left, nivel + 1);
+}
+
+void print_tree(t_binary_tree *tree) {
+    print_tree_rec(tree->root, 0);
+}
+
 // O contador existe só pra não sobrar espaço no começo da linha, já que a saída tem que bater com a do enunciado.
 void visit(t_node *node, int *contador) {
     if (*contador > 0) {
@@ -151,4 +167,33 @@ void print_post_order(t_binary_tree *tree) {
     int contador = 0;
     post_order(tree->root, &contador);
     printf("\n");
+}
+
+t_node* find_node(t_node *node, char item) {
+    if (node == NULL || node->item == item) {
+        return node;
+    }
+    t_node *encontrado = find_node(node->left, item);
+    if (encontrado != NULL) {
+        return encontrado;
+    }
+    return find_node(node->right, item);
+}
+
+int height(t_node *node) {
+    if (node == NULL) {
+        return 0;
+    }
+    int esquerda = height(node->left);
+    int direita = height(node->right);
+    return 1 + (esquerda > direita ? esquerda : direita);
+}
+
+int node_height(t_binary_tree *tree, char item, int *altura) {
+    t_node *node = find_node(tree->root, item);
+    if (node == NULL) {
+        return 0;
+    }
+    *altura = height(node);
+    return 1;
 }
