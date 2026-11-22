@@ -64,7 +64,6 @@ t_node* parse_node(char *expressao, int *posicao) {
     if (node == NULL) {
         return NULL;
     }
-    printf("debug: no %c\n", node->item);
     (*posicao)++;
     skip_spaces(expressao, posicao);
     if (expressao[*posicao] == ',') {
