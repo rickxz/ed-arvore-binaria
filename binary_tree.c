@@ -180,9 +180,10 @@ t_node* find_node(t_node *node, char item) {
     return find_node(node->right, item);
 }
 
+// A altura conta arestas, então a árvore vazia fica com -1 e a folha com 0.
 int height(t_node *node) {
     if (node == NULL) {
-        return 0;
+        return -1;
     }
     int esquerda = height(node->left);
     int direita = height(node->right);
