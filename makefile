@@ -13,5 +13,8 @@ main.o: main.c binary_tree.h
 binary_tree.o: binary_tree.c binary_tree.h
 	$(CC) $(CFLAGS) -c -o binary_tree.o binary_tree.c
 
+test: main_program
+	for t in tests/*.in; do ./main_program < $$t | diff - $${t%.in}.out && echo "$$t ok"; done
+
 clear:
 	rm -f main_program *.o
