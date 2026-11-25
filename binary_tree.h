@@ -20,9 +20,9 @@ void destroy_tree(t_binary_tree*);
 void skip_spaces(char*, int*);
 int consume(char*, int*, char);
 int parse_item(char*, int*, char*);
-void parse_children(char*, int*, t_node*);
-t_node* parse_node(char*, int*);
-void build_tree(t_binary_tree*, char*);
+int parse_children(char*, int*, t_node*);
+int parse_node(char*, int*, t_node**);
+int build_tree(t_binary_tree*, char*);
 
 void print_tree_rec(t_node*, int);
 void print_tree(t_binary_tree*);

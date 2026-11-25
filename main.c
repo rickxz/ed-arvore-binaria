@@ -4,6 +4,12 @@
 #include<string.h>
 #include"binary_tree.h"
 
+void run_create(t_binary_tree *tree, char *argumento) {
+    if (!build_tree(tree, argumento)) {
+        printf("invalid\n");
+    }
+}
+
 void run_height(t_binary_tree *tree, char *argumento) {
     int posicao = 0;
     skip_spaces(argumento, &posicao);
@@ -27,7 +33,7 @@ void run_command(t_binary_tree *tree, char *comando) {
     }
 
     if (strcmp(comando, "create") == 0) {
-        build_tree(tree, argumento);
+        run_create(tree, argumento);
     } else if (strcmp(comando, "pre") == 0) {
         print_pre_order(tree);
     } else if (strcmp(comando, "in") == 0) {

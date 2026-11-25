@@ -66,37 +66,47 @@ int parse_item(char *expressao, int *posicao, char *item) {
     return 1;
 }
 
-void parse_children(char *expressao, int *posicao, t_node *node) {
-    consume(expressao, posicao, ',');
-    node->left = parse_node(expressao, posicao);
-    consume(expressao, posicao, ',');
-    node->right = parse_node(expressao, posicao);
+int parse_children(char *expressao, int *posicao, t_node *node) {
+    return consume(expressao, posicao, ',') && parse_node(expressao, posicao, &node->left)
+        && consume(expressao, posicao, ',') && parse_node(expressao, posicao, &node->right);
 }
 
-t_node* parse_node(char *expressao, int *posicao) {
+// O nó já fica ligado ao pai antes de ler os filhos, porque se a expressão quebrar no meio dá pra liberar tudo a partir da raiz.
+int parse_node(char *expressao, int *posicao, t_node **node) {
+    *node = NULL;
     if (!consume(expressao, posicao, '(')) {
-        return NULL;
+        return 0;
     }
     if (consume(expressao, posicao, ')')) {
-        return NULL;
+        return 1;
     }
     char item;
     if (!parse_item(expressao, posicao, &item)) {
-        return NULL;
+        return 0;
     }
-    t_node *node = create_node(item);
-    if (node == NULL) {
-        return NULL;
+    *node = create_node(item);
+    if (*node == NULL) {
+        return 0;
     }
-    parse_children(expressao, posicao, node);
-    consume(expressao, posicao, ')');
-    return node;
+    if (!parse_children(expressao, posicao, *node)) {
+        return 0;
+    }
+    return consume(expressao, posicao, ')');
 }
 
-void build_tree(t_binary_tree *tree, char *expressao) {
+// A árvore antiga só é trocada quando a expressão é válida, assim um create errado não perde a árvore que já existia.
+int build_tree(t_binary_tree *tree, char *expressao) {
     int posicao = 0;
+    t_node *raiz;
+    int valida = parse_node(expressao, &posicao, &raiz);
+    skip_spaces(expressao, &posicao);
+    if (!valida || expressao[posicao] != '\0') {
+        destroy_nodes(raiz);
+        return 0;
+    }
     destroy_nodes(tree->root);
-    tree->root = parse_node(expressao, &posicao);
+    tree->root = raiz;
+    return 1;
 }
 
 void print_tree_rec(t_node *node, int nivel) {
